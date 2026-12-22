@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata } from 'next'
 import { Manrope, Plus_Jakarta_Sans } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 
 import './globals.css'
 import { personalInfo } from '@/lib/site'
@@ -29,7 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.variable} ${plusJakarta.variable} font-body antialiased`}>{children}</body>
+      <body className={`${manrope.variable} ${plusJakarta.variable} font-body antialiased`}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }
